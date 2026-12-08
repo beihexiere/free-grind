@@ -21,13 +21,11 @@ on:
         description: "要构建的分支/tag/commit"
         required: false
         default: "development"
-  schedule:                 # 定时触发，避开 GitHub 高峰排队
-    # cron: minute hour day month weekday  (UTC)
-    # 北京时间 = UTC+8，这里 UTC 03:00 = 北京时间 11:00（美东凌晨，runner 充足）
-    - cron: "0 3 * * *"
+  # schedule:               # 定时触发已暂停（每天失败邮件太烦，手动 Run workflow 触发即可）
+  #   - cron: "0 3 * * *"
 
-# 注意：去掉了 push 触发，因为 free tier 的 macos runner 白天排队严重。
-# 需要立即构建请用 Actions → Run workflow 手动触发。
+# 注意：去掉了 push 触发 + schedule 定时，因为 free tier 的 macos runner 排队严重。
+# 需要构建请用 Actions → Run workflow 手动触发。
 
 jobs:
   build-ios:
