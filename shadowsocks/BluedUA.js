@@ -9,16 +9,21 @@
 // 用法：见 BluedUA.example.conf
 
 // 想伪装成哪个平台就改这里（官方 iOS 抓包观察到的值）
-const BLUED_APP_VERSION = "8.6.1";
-const IOS_VERSION = "16_1";
+// 注意：之前 Stream 抓的 blued.cn UA 结尾是 app/8.6.1，
+// 后来又抓到带 ibb/1.0.0 app/7 的版本——说明 Blued 有多个产品线
+// 或版本迭代中 UA 格式在变。以下值以你当前实际抓包为准。
+const BLUED_APP_VERSION = "7";
+const IOS_VERSION = "18_7";
 const BUILD_NUMBER = "15E148";
+const IBK_TAG = "ibb/1.0.0";
 
-// 和官方 app 一模一样的 UA 前缀 + app/X.X.X 结尾
 const BLUED_UA =
-  "Mozilla/5.0 (iPhone; CPU iPhone OS " +
+  "Mozilla/5.0 (iPhone; iOS 26.6.2; Scale/3.00; CPU iPhone OS " +
   IOS_VERSION +
-  " like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/" +
+  " like Mac OS X) iOS/040847_4.84.7_6972_0921 (Asia/Shanghai) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/" +
   BUILD_NUMBER +
+  " " +
+  IBK_TAG +
   " app/" +
   BLUED_APP_VERSION;
 
