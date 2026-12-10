@@ -1,9 +1,11 @@
 name: Publish OTA Branches
 
 on:
-  push:
-    branches:
-      - development
+  # push 自动触发已关闭：fork 未配置 HOTSWAP_PRIVATE_KEY / OTA_BACKEND_* secrets，
+  # 每次推送都会因 "Sign OTA bundle" 失败并发送失败邮件。需要时手动触发即可。
+  # push:
+  #   branches:
+  #     - development
   workflow_dispatch:
     inputs:
       channel:
